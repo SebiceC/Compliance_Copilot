@@ -298,6 +298,13 @@ def test_no_flag_without_personal_data() -> None:
     assert row(s, "L1581-26").status is TechnicalStatus.MANUAL_EVIDENCE
 
 
+@pytest.mark.parametrize(("region", "country"), [("eastus", "EE. UU."), ("brazilsouth", "Brasil"),
+                                               ("westeurope", "Países Bajos")])
+def test_azure_regions_have_a_country(region: str, country: str) -> None:
+    scope = personal_data_scope([finding("a", pd="yes", region=region)], "personal-data")
+    assert scope.outside[0].country == country
+
+
 def test_unknown_region_has_no_country() -> None:
     scope = personal_data_scope([finding("a", pd="yes", region="xx-nowhere-1")], "personal-data")
     assert scope.outside[0].country == "país por confirmar"

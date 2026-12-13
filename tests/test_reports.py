@@ -175,7 +175,7 @@ def test_manifest_hashes_every_file(generated: Path) -> None:
     listed = {f["path"] for f in manifest["files"]}
     on_disk = {p.relative_to(generated).as_posix() for p in generated.rglob("*") if p.is_file()} - {MANIFEST}
     assert listed == on_disk
-    assert manifest["methodology_version"] == "0.2"
+    assert manifest["methodology_version"] == "0.2.1"
     assert manifest["source"]["complete"] is True
 
 

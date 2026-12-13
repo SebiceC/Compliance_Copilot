@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from compliance_copilot.models import Finding, Severity, Status
 
-METHODOLOGY_VERSION = "0.2"
+METHODOLOGY_VERSION = "0.2.1"
 
 # --- 1. Clasificación ------------------------------------------------------------------------------------
 
@@ -35,11 +35,25 @@ DATA_RESOURCE_TYPES: frozenset[str] = frozenset({
     "AwsRdsDbInstance", "AwsRdsDbCluster", "AwsRdsDbSnapshot", "AwsDynamoDbTable",
     "AwsEfsFileSystem", "AwsRedshiftCluster", "AwsBackupBackupVault", "AwsKmsKey",
     "AwsSecretsManagerSecret", "AwsLogsLogGroup", "AwsOpenSearchServiceDomain",
+    # Azure (tipos de Prowler, en minúscula como los emite)
+    "microsoft.storage/storageaccounts", "microsoft.keyvault/vaults", "microsoft.keyvault/vaults/keys",
+    "microsoft.keyvault/vaults/secrets", "microsoft.sql/servers", "microsoft.sql/servers/databases",
+    "microsoft.dbforpostgresql/flexibleservers", "microsoft.dbformysql/flexibleservers",
+    "microsoft.documentdb/databaseaccounts", "microsoft.compute/virtualmachines", "microsoft.compute/disks",
+    "microsoft.compute/virtualmachinescalesets", "microsoft.recoveryservices/vaults",
+    "microsoft.databricks/workspaces", "microsoft.search/searchservices",
 })
 ACCOUNT_RESOURCE_TYPES: frozenset[str] = frozenset({
     "Other", "AwsCloudTrailTrail", "AwsCloudWatchAlarm",
     "AwsConfigConfigurationRecorder", "AwsConfigConfigurationAggregator",
     "AwsGuardDutyDetector", "AwsSecurityHubHub", "AwsS3AccountPublicAccessBlock", "AwsIamPasswordPolicy",
+    # Azure: la suscripción y sus servicios de seguridad, y Entra ID (Prowler lo reporta como "NotDefined")
+    "NotDefined", "microsoft.resources/subscriptions", "microsoft.security/pricings",
+    "microsoft.security/integrations", "microsoft.security/iotsecuritysolutions",
+    "microsoft.security/assessmentssample", "microsoft.security/assessments/governanceassignments",
+    "microsoft.insights/activitylogalerts", "microsoft.insights/components",
+    "microsoft.authorization/policyassignments",
+    "microsoft.network/networkwatchers", "microsoft.network/bastionhosts",
 })
 
 # --- 2. Impacto: modificador (c) ---------------------------------------------------------------------------
@@ -51,6 +65,10 @@ ADMIN_CHECKS: frozenset[str] = frozenset({
     "iam_aws_attached_policy_no_administrative_privileges",
     "iam_customer_attached_policy_no_administrative_privileges",
     "iam_inline_policy_no_administrative_privileges",
+    # Azure
+    "iam_role_user_access_admin_restricted",
+    "iam_subscription_roles_owner_custom_not_created",
+    "app_function_identity_without_admin_privileges",
 })
 
 # --- 3. Probabilidad ---------------------------------------------------------------------------------------

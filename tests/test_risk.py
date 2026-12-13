@@ -263,3 +263,35 @@ def test_code_and_methodology_document_agree() -> None:
     assert re.search(rf"\*\*Versión:\*\* {re.escape(METHODOLOGY_VERSION)}\b", text)
     for name in DATA_RESOURCE_TYPES | ACCOUNT_RESOURCE_TYPES | ADMIN_CHECKS:
         assert f"`{name}`" in text, name
+
+
+# --- Azure (metodología 0.2.1) --------------------------------------------------------------------------------
+
+AZ_SUB = "00000000-0000-0000-0000-000000000001"
+AZ_STORAGE = f"/subscriptions/{AZ_SUB}/resourceGroups/rg/providers/Microsoft.Storage/storageAccounts/datos"
+
+
+def azure(**overrides: Any) -> Finding:
+    return finding(**{"provider": "azure", "account_uid": AZ_SUB, "region": "eastus", "resource_uid": AZ_STORAGE,
+                      "resource_name": "datos", "resource_type": "microsoft.storage/storageaccounts", **overrides})
+
+
+def test_azure_storage_without_tag_requires_classification() -> None:
+    a = assess(azure())
+    assert a.resource_group is ResourceGroup.DATA
+    assert a.requires_classification
+
+
+def test_azure_entra_and_subscription_findings_are_account_level() -> None:
+    for rtype in ("NotDefined", "microsoft.resources/subscriptions"):
+        a = assess(azure(resource_type=rtype, resource_uid=f"/subscriptions/{AZ_SUB}", resource_name=AZ_SUB))
+        assert a.resource_group is ResourceGroup.ACCOUNT
+        assert "a" in a.impact_modifiers
+
+
+def test_azure_admin_role_assignment_activates_c() -> None:
+    uid = f"/subscriptions/{AZ_SUB}/providers/Microsoft.Authorization/roleAssignments/x"
+    admin = azure(finding_uid="admin", check_id="iam_role_user_access_admin_restricted", resource_uid=uid,
+                  resource_type="microsoft.authorization/roleassignments")
+    other = azure(finding_uid="otro", resource_uid=uid, resource_type="microsoft.authorization/roleassignments")
+    assert "c" in {a.finding_uid: a for a in assess_all([admin, other])}["otro"].impact_modifiers

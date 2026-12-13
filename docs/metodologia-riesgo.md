@@ -1,7 +1,7 @@
 # Metodología de evaluación de riesgo
 
-- **Versión:** 0.2
-- **Fecha:** 2026-11-19
+- **Versión:** 0.2.1
+- **Fecha:** 2026-11-26
 - **Estado:** Aprobada (clasificación, impacto, probabilidad, nivel y tratamiento)
 - **Implementación:** `src/compliance_copilot/risk.py`; cada ejemplo de este documento es un test en
   `tests/test_risk.py`.
@@ -51,8 +51,8 @@ hallazgos imposibles de corregir. Por eso cada tipo de recurso pertenece a uno d
 
 | Grupo | Tipos de recurso (`resource_type` de Prowler) | Sin tag |
 |---|---|---|
-| **Datos**: guardan o protegen información | `AwsS3Bucket`, `AwsEc2Instance`, `AwsEc2Volume`, `AwsEc2Snapshot`, `AwsRdsDbInstance`, `AwsRdsDbCluster`, `AwsRdsDbSnapshot`, `AwsDynamoDbTable`, `AwsEfsFileSystem`, `AwsRedshiftCluster`, `AwsBackupBackupVault`, `AwsKmsKey`, `AwsSecretsManagerSecret`, `AwsLogsLogGroup`, `AwsOpenSearchServiceDomain` | Base 3 (`confidential`) **y** hallazgo de clasificación faltante (`A.5.12`) |
-| **Cuenta**: controles que protegen a toda la cuenta | `Other`, `AwsCloudTrailTrail`, `AwsCloudWatchAlarm`, `AwsConfigConfigurationRecorder`, `AwsConfigConfigurationAggregator`, `AwsGuardDutyDetector`, `AwsSecurityHubHub`, `AwsS3AccountPublicAccessBlock`, `AwsIamPasswordPolicy` | Base 3, sin hallazgo `A.5.12`; además aplica el modificador (a) |
+| **Datos**: guardan o protegen información | `AwsS3Bucket`, `AwsEc2Instance`, `AwsEc2Volume`, `AwsEc2Snapshot`, `AwsRdsDbInstance`, `AwsRdsDbCluster`, `AwsRdsDbSnapshot`, `AwsDynamoDbTable`, `AwsEfsFileSystem`, `AwsRedshiftCluster`, `AwsBackupBackupVault`, `AwsKmsKey`, `AwsSecretsManagerSecret`, `AwsLogsLogGroup`, `AwsOpenSearchServiceDomain`. **Azure:** `microsoft.storage/storageaccounts`, `microsoft.keyvault/vaults`, `microsoft.keyvault/vaults/keys`, `microsoft.keyvault/vaults/secrets`, `microsoft.sql/servers`, `microsoft.sql/servers/databases`, `microsoft.dbforpostgresql/flexibleservers`, `microsoft.dbformysql/flexibleservers`, `microsoft.documentdb/databaseaccounts`, `microsoft.compute/virtualmachines`, `microsoft.compute/disks`, `microsoft.compute/virtualmachinescalesets`, `microsoft.recoveryservices/vaults`, `microsoft.databricks/workspaces`, `microsoft.search/searchservices` | Base 3 (`confidential`) **y** hallazgo de clasificación faltante (`A.5.12`) |
+| **Cuenta**: controles que protegen a toda la cuenta | `Other`, `AwsCloudTrailTrail`, `AwsCloudWatchAlarm`, `AwsConfigConfigurationRecorder`, `AwsConfigConfigurationAggregator`, `AwsGuardDutyDetector`, `AwsSecurityHubHub`, `AwsS3AccountPublicAccessBlock`, `AwsIamPasswordPolicy`. **Azure:** `NotDefined` (Entra ID: políticas del tenant y sus usuarios), `microsoft.resources/subscriptions`, `microsoft.security/pricings`, `microsoft.security/integrations`, `microsoft.security/iotsecuritysolutions`, `microsoft.security/assessmentssample`, `microsoft.security/assessments/governanceassignments`, `microsoft.insights/activitylogalerts`, `microsoft.insights/components`, `microsoft.authorization/policyassignments`, `microsoft.network/networkwatchers`, `microsoft.network/bastionhosts` (los tres últimos los reporta Prowler sobre la suscripción: existencia del servicio, no un recurso concreto) | Base 3, sin hallazgo `A.5.12`; además aplica el modificador (a) |
 | **Infraestructura**: todo lo demás (security groups, IAM, red…) | Cualquier otro tipo | Base 3, sin hallazgo `A.5.12`: el tag se recomienda, pero su ausencia no es un incumplimiento |
 
 **Un tag presente siempre manda**, en cualquier grupo: `lab-trail` es del grupo Cuenta, pero su tag
@@ -100,6 +100,10 @@ los hallazgos de ese recurso:
 - `iam_group_administrator_access_policy` (grupo con `AdministratorAccess`)
 - `iam_aws_attached_policy_no_administrative_privileges`, `iam_customer_attached_policy_no_administrative_privileges`,
   `iam_inline_policy_no_administrative_privileges` (la política misma concede `"Action": "*"` sobre `"Resource": "*"`)
+- **Azure:** `iam_role_user_access_admin_restricted` (asignación del rol *User Access Administrator*),
+  `iam_subscription_roles_owner_custom_not_created` (rol personalizado con permisos de *Owner*),
+  `app_function_identity_without_admin_privileges` (identidad de una Function App con *Owner*, *Contributor* o
+  *User Access Administrator*)
 
 **Reglas:**
 
@@ -200,6 +204,7 @@ perdería información; incluirlos en la SoA inventaría un control.
 |---|---|---|
 | 0.1 | 2026-11-11 | Clasificación e impacto |
 | 0.2 | 2026-11-19 | Probabilidad (severidad + exposición), recursos sin tag según su grupo, detección de (c) por hallazgos cruzados, hallazgos sin control mapeado, ejemplos verificados con tests |
+| 0.2.1 | 2026-11-26 | Cobertura de Azure: tipos de recurso de cada grupo y checks de privilegios administrativos. Mismas reglas; ningún resultado de AWS cambia |
 
 ## Referencias
 

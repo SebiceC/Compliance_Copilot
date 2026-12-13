@@ -1,7 +1,7 @@
 # Perfil actual NIST CSF 2.0
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 Borrador del perfil actual generado a partir del escaneo. El CSF no se "cumple": se compara el perfil actual con un perfil objetivo y se prioriza la brecha. **Perfil objetivo** y **Prioridad** los decide la organización. Los IDs de Prowler se traducen a la versión 2.0 con la tabla de docs/correspondencia-nist-csf.md; un hallazgo puede contar en varias subcategorías. "Sin brechas detectadas" no equivale a alcanzar el perfil objetivo.
 

@@ -1,7 +1,7 @@
 # Matriz de criterios SOC 2 (Trust Services Criteria)
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 Borrador generado a partir del escaneo. Los criterios comunes (CC) siempre están en el alcance de un informe SOC 2; Disponibilidad, Confidencialidad, Integridad del procesamiento y Privacidad solo si la organización las incluye. **En alcance** y **Justificación** los decide la organización. Un escaneo es evidencia de un momento (sirve para un informe Tipo I); un Tipo II exige evidencia de que los controles funcionaron durante un período. "Sin brechas detectadas" no equivale a cumplimiento: solo indica que los checks automáticos no encontraron fallos.
 

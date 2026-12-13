@@ -1,7 +1,7 @@
 # Plan de remediación
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 20 acciones, una por check: una sola corrección cubre todos los recursos afectados. **Responsable** y **Fecha compromiso** los asigna la organización.
 

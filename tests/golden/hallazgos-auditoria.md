@@ -1,7 +1,7 @@
 # Hallazgos de auditoría
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 Redacción asistida por IA. **Solo se muestra el texto aprobado por una persona**; el resto aparece con el texto técnico del escáner y su estado. Los niveles de riesgo y los controles los calcula la metodología, no la IA.
 

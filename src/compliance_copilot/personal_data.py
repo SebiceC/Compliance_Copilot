@@ -28,6 +28,15 @@ REGION_COUNTRY: dict[str, str] = {
     "ca-central-1": "Canadá", "ca-west-1": "Canadá", "mx-central-1": "México", "sa-east-1": "Brasil",
     "eu-west-1": "Irlanda", "eu-west-2": "Reino Unido", "eu-west-3": "Francia", "eu-central-1": "Alemania",
     "eu-central-2": "Suiza", "eu-north-1": "Suecia", "eu-south-1": "Italia", "eu-south-2": "España",
+    # Azure (``location``). Tampoco tiene región en Colombia.
+    "eastus": "EE. UU.", "eastus2": "EE. UU.", "centralus": "EE. UU.", "northcentralus": "EE. UU.",
+    "southcentralus": "EE. UU.", "westcentralus": "EE. UU.", "westus": "EE. UU.", "westus2": "EE. UU.",
+    "westus3": "EE. UU.", "canadacentral": "Canadá", "canadaeast": "Canadá", "mexicocentral": "México",
+    "brazilsouth": "Brasil", "brazilsoutheast": "Brasil", "chilecentral": "Chile",
+    "northeurope": "Irlanda", "westeurope": "Países Bajos", "uksouth": "Reino Unido", "ukwest": "Reino Unido",
+    "francecentral": "Francia", "germanywestcentral": "Alemania", "spaincentral": "España",
+    "italynorth": "Italia", "swedencentral": "Suecia", "switzerlandnorth": "Suiza", "norwayeast": "Noruega",
+    "polandcentral": "Polonia",
 }
 UNKNOWN_COUNTRY = "país por confirmar"
 PROVIDER_LABEL: dict[str, str] = {"aws": "AWS", "azure": "Azure", "gcp": "Google Cloud"}

@@ -105,7 +105,7 @@ La fase más grande. Repite para Azure lo que las Fases 0, 1, 2 y 5 hicieron par
 | 10.6 | ✅ (ISO 27001:2022 y SOC 2 sí, con el mismo formato de AWS; **NIST CSF 2.0 no existe para Azure** en Prowler: el perfil debe decirlo) Verificar qué marcos mapea Prowler para Azure (ISO 27001:2022, SOC 2, NIST CSF 2.0) y con qué formato de IDs |
 | 10.7 | Parser multiproveedor: suscripción como cuenta, `location` como región, tipos de recurso de Azure, formato de tags. Hecho: tags desde un archivo aparte (`--resource-tags`, ADR 0009) |
 | 10.8 | Anonimizador para Azure: IDs de suscripción y de tenant (GUID), object IDs, UPN y correos, nombres de recursos |
-| 10.9 | Motor de riesgo: tipos de recurso de datos de Azure (storage, SQL, Cosmos DB, Key Vault), checks de privilegio administrativo de Azure, categoría de exposición a Internet |
+| 10.9 | ✅ Motor de riesgo: tipos de recurso de datos de Azure (storage, SQL, Cosmos DB, Key Vault), checks de privilegio administrativo de Azure, categoría de exposición a Internet (la trae Prowler en los hallazgos de Azure). Metodología 0.2.1; regiones de Azure en `REGION_COUNTRY` |
 | 10.10 | Muestra anonimizada `data/samples/prowler-azure-lab.ocsf.json` y tests equivalentes a los de AWS |
 | 10.11 | Entregables con las dos nubes: un informe por escaneo, que indica el proveedor |
 

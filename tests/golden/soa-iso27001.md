@@ -1,7 +1,7 @@
 # Declaración de Aplicabilidad (SoA): ISO/IEC 27001:2022
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 Borrador generado a partir del escaneo. **Aplicable** y **Justificación** los decide la organización (cláusula 6.1.3 d). "Sin brechas detectadas" no equivale a cumplimiento: solo indica que los checks automáticos no encontraron fallos.
 

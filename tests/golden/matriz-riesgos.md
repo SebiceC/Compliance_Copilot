@@ -1,7 +1,7 @@
 # Matriz de riesgos
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 29 riesgos, de mayor a menor. Riesgo = probabilidad × impacto (docs/metodologia-riesgo.md). El tratamiento es una sugerencia: la decisión es de una persona.
 

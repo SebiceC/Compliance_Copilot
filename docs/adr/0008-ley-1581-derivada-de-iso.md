@@ -49,8 +49,8 @@ jurídica.
 - **Un solo nivel de derivación.** Un catálogo no puede derivarse de otro derivado (se valida al cargar).
 - **Límites que se declaran en la matriz:** el estado técnico evidencia solo la parte técnica de una obligación;
   *Sin brechas detectadas* no significa cumplimiento; ninguna fila reemplaza el análisis jurídico.
-- **Azure (Fase 10):** el país de cada región está en `personal_data.REGION_COUNTRY`; habrá que agregar las
-  regiones de Azure.
+- **Azure (Fase 10):** el país de cada región está en `personal_data.REGION_COUNTRY`, que ya incluye las
+  regiones de Azure de América y Europa. Una región que no esté en la lista sale como *país por confirmar*.
 
 ## Revisión
 

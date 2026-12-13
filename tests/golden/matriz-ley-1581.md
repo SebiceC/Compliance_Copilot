@@ -1,7 +1,7 @@
 # Matriz técnica: Ley 1581 de 2012
 
 - **Escaneo:** 01a1e65c-e279-7558-9355-5aa6612eb8fd · prowler 5.48.0 · 2026-11-17 02:56 UTC
-- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2
+- **Cuentas:** 123456789001 · **Metodología de riesgo:** v0.2.1
 
 Solo cuentan los hallazgos en recursos con datos personales (tag `personal-data=yes`). La herramienta evidencia la **parte técnica** de cada obligación, a través de los controles de ISO 27001; las obligaciones documentales (autorización, política, aviso, RNBD) salen sin estado técnico y requieren evidencia manual. **Aplica** y **Evidencia manual** los decide el responsable del tratamiento; en los arts. 17 y 18, *Aplica* trae una sugerencia para confirmar o corregir. Esta matriz no es una opinión jurídica.
 
